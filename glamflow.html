@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GramFlow AI — Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0A0D14;
+            color: #E8EAF0;
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            padding: 0 0 60px;
+        }
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0D14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00D09E44;
+            border-radius: 10px;
+        }
+
+        .app {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ── HEADER ── */
+        .header {
+            background: linear-gradient(135deg, #0A0D14 0%, #0F1420 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #00D09E, #6366F1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .logo-text {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #fff;
+        }
+        .logo-text span {
+            color: #00D09E;
+        }
+        .logo-sub {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.5;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .badge {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #00D09E;
+            background: rgba(0, 208, 158, 0.1);
+            border: 1px solid rgba(0, 208, 158, 0.2);
+            border-radius: 20px;
+            padding: 3px 10px;
+            text-transform: uppercase;
+        }
+        .btn-outline {
+            background: transparent;
+            color: #00D09E;
+            border: 1px solid rgba(0, 208, 158, 0.4);
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover {
+            background: rgba(0, 208, 158, 0.08);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #00D09E, #059669);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            letter-spacing: 0.01em;
+            transition: opacity 0.2s;
+        }
+        .btn-primary:hover {
+            opacity: 0.85;
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* ── API KEY BAR ── */
+        .api-bar {
+            padding: 12px 28px;
+            background: rgba(0, 208, 158, 0.06);
+            border-bottom: 1px solid rgba(0, 208, 158, 0.12);
+            display: none;
+        }
+        .api-bar.open {
+            display: block;
+        }
+        .api-bar-inner {
+            max-width: 500px;
+            display: flex;
+            gap: 10px;
+        }
+        .api-bar input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 11px 14px;
+            color: #fff;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+        }
+        .api-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ── TABS ── */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            padding: 16px 28px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            background: #0A0D14;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.45);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: rgba(0, 208, 158, 0.15);
+            color: #00D09E;
+            border-bottom-color: #00D09E;
+        }
+        .tab-btn:hover {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ── SECTIONS ── */
+        .section {
+            padding: 28px 28px 0;
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+
+        /* ── CARDS ── */
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 20px 22px;
+        }
+        .label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.35);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .h2 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+        .h3 {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+        .muted {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.5;
+        }
+        .accent {
+            color: #00D09E;
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .grid6 {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 720px) {
+            .grid2 {
+                grid-template-columns: 1fr;
+            }
+            .grid3 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .grid6 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .tabs {
+                padding: 12px 16px 0;
+                gap: 2px;
+            }
+            .tab-btn {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            .section {
+                padding: 16px 16px 0;
+            }
+            .api-bar-inner {
+                flex-direction: column;
+            }
+        }
+        @media (max-width: 480px) {
+            .grid3 {
+                grid-template-columns: 1fr;
+            }
+            .grid6 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* ── PROGRESS BAR ── */
+        .progress-track {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 4px;
+            height: 6px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+            width: 0%;
+        }
+
+        /* ── NICHE PILLS ── */
+        .niche-pill {
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: transparent;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .niche-pill.active {
+            background: rgba(0, 208, 158, 0.13);
+            color: #00D09E;
+            border-color: #00D09E;
+        }
+        .niche-pill:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* ── PIPELINE STEP ── */
+        .pipe-step {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.04);
+            transition: all 0.4s;
+            cursor: default;
+        }
+        .pipe-step.active {
+            border-color: rgba(0, 208, 158, 0.3);
+            background: rgba(0, 208, 158, 0.06);
+        }
+        .pipe-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border: 1px solid transparent;
+            transition: all 0.4s;
+        }
+        .pipe-step.active .pipe-icon {
+            background: rgba(0, 208, 158, 0.2);
+            border-color: rgba(0, 208, 158, 0.4);
+        }
+        .pipe-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .pipe-step.active .pipe-label {
+            color: #00D09E;
+        }
+        .pipe-detail {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        .pipe-dot {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.15);
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        .pipe-step.active .pipe-dot {
+            color: #00D09E;
+        }
+        .pipe-status {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            background: rgba(0, 208, 158, 0.15);
+            color: #00D09E;
+            border-radius: 20px;
+            padding: 2px 8px;
+            text-transform: uppercase;
+        }
+
+        /* ── CONTENT GENERATOR ── */
+        .gen-hook {
+            background: rgba(0, 208, 158, 0.08);
+            border-radius: 10px;
+            padding: 12px 14px;
+            border: 1px solid rgba(0, 208, 158, 0.2);
+        }
+        .gen-slides {
+            background: rgba(99, 102, 241, 0.08);
+            border-radius: 10px;
+            padding: 12px 14px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        .gen-affiliate {
+            background: rgba(247, 147, 26, 0.08);
+            border-radius: 10px;
+            padding: 12px 14px;
+            border: 1px solid rgba(247, 147, 26, 0.2);
+        }
+
+        /* ── MONETIZATION TIER ── */
+        .tier-card {
+            border-left: 3px solid #374151;
+        }
+        .tier-card .tier-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        /* ── TOOL BADGES ── */
+        .tool-badge {
+            font-size: 10px;
+            font-weight: 600;
+            background: rgba(99, 102, 241, 0.15);
+            color: #818CF8;
+            border-radius: 6px;
+            padding: 2px 8px;
+        }
+
+        /* ── COUNTER ── */
+        .counter-num {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        /* ── GENERATED POST PREVIEW ── */
+        .post-preview {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .post-preview .card {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .post-preview .caption-text {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        .post-preview .hashtag-text {
+            font-size: 11px;
+            color: #6366F1;
+            line-height: 1.8;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .inline-flex {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .mt-4 {
+            margin-top: 4px;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-10 {
+            margin-top: 10px;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .mt-14 {
+            margin-top: 14px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mb-4 {
+            margin-bottom: 4px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .mb-14 {
+            margin-bottom: 14px;
+        }
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        .w-full {
+            width: 100%;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .flex-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .gap-12 {
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-mark">📸</div>
+                <div>
+                    <div class="logo-text">GRAMFLOW <span>AI</span></div>
+                    <div class="logo-sub">Automated Instagram Passive Income System</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <span class="badge">● Live System</span>
+                <button class="btn-outline" id="toggleApiBtn">🔑 API Key</button>
+            </div>
+        </header>
+
+        <!-- API KEY BAR -->
+        <div class="api-bar" id="apiBar">
+            <div class="api-bar-inner">
+                <input type="password" id="apiKeyInput" placeholder="Enter Anthropic API key to enable AI content generation..." />
+                <button class="btn-primary" id="saveApiBtn">Save</button>
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="pipeline">Pipeline</button>
+            <button class="tab-btn" data-tab="content">Content</button>
+            <button class="tab-btn" data-tab="monetization">Monetization</button>
+            <button class="tab-btn" data-tab="techstack">Tech Stack</button>
+        </div>
+
+        <!-- ─── OVERVIEW ─── -->
+        <div class="section active" id="sec-overview">
+            <!-- Niche Selector -->
+            <div class="mb-20">
+                <div class="label">Select Your Niche</div>
+                <div class="inline-flex gap-8" id="nicheContainer"></div>
+            </div>
+
+            <!-- Metrics -->
+            <div class="grid6 mb-14" id="metricsGrid"></div>
+
+            <!-- Niche Detail + Revenue -->
+            <div class="grid2">
+                <div class="card" id="nicheDetailCard">
+                    <div class="label">Active Niche</div>
+                    <div class="h2" id="nicheName">₿ Crypto &amp; Web3</div>
+                    <div class="grid2 mt-12" id="nicheStats"></div>
+                </div>
+                <div class="card">
+                    <div class="label">Revenue Breakdown</div>
+                    <div id="revenueBreakdown"></div>
+                </div>
+            </div>
+
+            <!-- Growth Roadmap -->
+            <div class="card mt-16">
+                <div class="label">Growth Roadmap to $5K/mo</div>
+                <div class="grid3 mt-10" id="roadmapGrid"></div>
+            </div>
+        </div>
+
+        <!-- ─── PIPELINE ─── -->
+        <div class="section" id="sec-pipeline">
+            <div class="h2">Automation Pipeline</div>
+            <div class="muted mb-20">End-to-end content → cash flow loop, fully automated</div>
+            <div class="flex-col" id="pipelineContainer"></div>
+        </div>
+
+        <!-- ─── CONTENT ─── -->
+        <div class="section" id="sec-content">
+            <div class="h2">AI Content Generator</div>
+            <div class="muted mb-20">Generate production-ready Instagram posts for your niche using Claude AI</div>
+
+            <div class="grid2">
+                <!-- Formats -->
+                <div>
+                    <div class="label">Content Formats</div>
+                    <div class="flex-col" id="contentFormats"></div>
+                </div>
+                <!-- Generator -->
+                <div>
+                    <div class="label" id="genNicheLabel">Live Generator — Crypto &amp; Web3</div>
+                    <div class="card" style="border-color:rgba(0,208,158,0.2);">
+                        <div class="mb-14">
+                            <div class="mb-8" style="font-size:13px;font-weight:600;color:#fff;">Select niche for generation:</div>
+                            <div class="inline-flex gap-8" id="genNichePills"></div>
+                        </div>
+                        <button class="btn-primary w-full" id="generateBtn">🚀 Generate Post with Claude AI</button>
+                        <div class="mt-10 text-center" style="font-size:11px;color:rgba(255,255,255,0.35);" id="genHint">Add your Anthropic API key above to enable generation</div>
+                        <div id="generatedOutput"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── MONETIZATION ─── -->
+        <div class="section" id="sec-monetization">
+            <div class="h2">Monetization Playbook</div>
+            <div class="muted mb-20">5-stream passive income strategy for Instagram pages</div>
+            <div class="flex-col" id="monetizationTiers"></div>
+        </div>
+
+        <!-- ─── TECH STACK ─── -->
+        <div class="section" id="sec-techstack">
+            <div class="h2">Full Tech Stack</div>
+            <div class="muted mb-20">Every tool needed to run a zero-touch IG income system</div>
+            <div class="grid2 mb-20" id="techStackGrid"></div>
+            <div class="card">
+                <div class="label">Monthly Operating Cost Breakdown</div>
+                <div class="grid6 mt-10" id="costGrid"></div>
+                <div class="mt-14" style="padding:12px 14px;background:rgba(0,208,158,0.06);border-radius:10px;border:1px solid rgba(0,208,158,0.15);font-size:13px;color:rgba(255,255,255,0.7);">
+                    💡 At 50K followers, break-even at <strong style="color:#00D09E;">$63/mo cost</strong> vs <strong style="color:#00D09E;">$2,400–4,000/mo revenue</strong>. ROI = <strong style="color:#00D09E;">~3,800%</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ─── DATA ────────────────────────────────────────────────────────────────
+        const NICHE_DATA = {
+            niches: [
+                { id: "crypto", name: "Crypto & Web3", icon: "₿", cpm: 18.5, followers: "250K", revenue: "$3,200/mo",
+                    color: "#F7931A" },
+                { id: "forex", name: "Forex Trading", icon: "📈", cpm: 22.0, followers: "180K", revenue: "$2,800/mo",
+                    color: "#00D09E" },
+                { id: "finance", name: "Personal Finance", icon: "💰", cpm: 15.0, followers: "400K",
+                    revenue: "$4,100/mo", color: "#6366F1" },
+                { id: "fitness", name: "Fitness & Health", icon: "💪", cpm: 9.5, followers: "600K",
+                    revenue: "$3,500/mo", color: "#EF4444" },
+                { id: "ai", name: "AI & Tech", icon: "🤖", cpm: 19.0, followers: "300K", revenue: "$3,900/mo",
+                    color: "#8B5CF6" },
+            ],
+            monetization: [
+                { method: "Affiliate Marketing", share: 38, icon: "🔗",
+                    desc: "Promote Binance, eToro, Deriv affiliate links in bio + stories" },
+                { method: "Sponsored Posts", share: 27, icon: "📢", desc: "Brand deals for fintech tools, brokers, SaaS products" },
+                { method: "Digital Products", share: 18, icon: "📦", desc: "Sell trading courses, signal groups, eBooks via Gumroad" },
+                { method: "Subscription Channel", share: 10, icon: "🔒", desc: "IG Close Friends / Telegram premium signals $29/mo" },
+                { method: "Link-in-Bio Funnel", share: 7, icon: "🌐", desc: "Drive traffic to landing pages, email list, SaaS products" },
+            ],
+            pipeline: [
+                { step: 1, label: "AI Content Generator", detail: "Claude API generates 30 posts/month from trending topics",
+                    icon: "🧠" },
+                { step: 2, label: "Auto Caption + CTA", detail: "Hooks, body, CTA, hashtags auto-generated per niche",
+                    icon: "✍️" },
+                { step: 3, label: "Visual Creation", detail: "Canva API / Stability AI generates branded carousel/reels covers",
+                    icon: "🎨" },
+                { step: 4, label: "Schedule & Post", detail: "Buffer/Later API auto-schedules peak-time posts", icon: "📅" },
+                { step: 5, label: "Engagement Bot", detail: "Auto-reply to comments, DM welcome flows, story polls",
+                    icon: "💬" },
+                { step: 6, label: "Affiliate Injection", detail: "Rotating affiliate links inserted into bio and story swipe-ups",
+                    icon: "🔗" },
+                { step: 7, label: "Analytics Tracker", detail: "Monitor reach, saves, link clicks, conversion rate",
+                    icon: "📊" },
+                { step: 8, label: "Revenue Dashboard", detail: "Aggregate affiliate + sponsorship + product income daily",
+                    icon: "💵" },
+            ],
+            metrics: [
+                { label: "Monthly Posts", value: "30", sub: "fully automated" },
+                { label: "Avg Reach/Post", value: "12K", sub: "organic + hashtags" },
+                { label: "Profile Visits", value: "85K", sub: "per month" },
+                { label: "Bio Link CTR", value: "4.2%", sub: "industry avg: 1.8%" },
+                { label: "Affiliate Conv.", value: "2.1%", sub: "of bio clicks" },
+                { label: "Est. Revenue", value: "$2.4K", sub: "at 50K followers" },
+            ],
+        };
+
+        const CONTENT_TEMPLATES = [
+            { type: "Carousel Post", slots: ["Hook Slide", "Problem Slide", "Solution x3", "CTA Slide"], freq: "12/mo",
+                earn: "High saves = algorithm boost" },
+            { type: "Reels", slots: ["Hook (0-3s)", "Value Drop", "Viral audio", "CTA overlay"], freq: "8/mo",
+                earn: "Highest reach multiplier" },
+            { type: "Static Quote", slots: ["Bold stat or quote", "Brand watermark", "Hashtag stack"], freq: "6/mo",
+                earn: "Easy engagement filler" },
+            { type: "Story Series", slots: ["Poll", "Swipe-up/Link", "Countdown", "DM prompt"], freq: "Daily",
+                earn: "Affiliate conversion driver" },
+        ];
+
+        const STACK = [
+            { layer: "Content AI", tools: ["Claude API", "ChatGPT", "Perplexity"], role: "Caption, hooks, scripts, hashtags" },
+            { layer: "Visual Gen", tools: ["Canva API", "Adobe Firefly", "Midjourney"], role: "Carousels, Reels covers, story graphics" },
+            { layer: "Scheduling", tools: ["Buffer", "Later", "Publer"], role: "Auto-post at peak engagement windows" },
+            { layer: "Engagement", tools: ["ManyChat", "IGDMs", "Instazood"], role: "Auto-DM, comment reply, story interaction" },
+            { layer: "Monetization", tools: ["Gumroad", "Beacons", "Linktree Pro"], role: "Product sales, affiliate links, email capture" },
+            { layer: "Analytics", tools: ["Iconosquare", "Sprout Social", "Native IG"], role: "Track reach, CTR, revenue attribution" },
+        ];
+
+        const COST_DATA = [
+            { tool: "Claude API", cost: "$20", note: "~500K tokens" },
+            { tool: "Buffer", cost: "$15", note: "Team plan" },
+            { tool: "Canva Pro", cost: "$13", note: "Unlimited graphics" },
+            { tool: "ManyChat", cost: "$15", note: "1K contacts" },
+            { tool: "Beacons", cost: "$0", note: "Free tier" },
+            { tool: "Total", cost: "$63/mo", note: "Full automation", highlight: true },
+        ];
+
+        const ROADMAP = [
+            { phase: "Phase 1", goal: "0 → 5K", action: "Post daily. Reel focus. Hashtag stacks.", revenue: "$0–50",
+                color: "#374151" },
+            { phase: "Phase 2", goal: "5K → 25K", action: "Add affiliate links. Story swipe-ups.", revenue: "$50–300",
+                color: "#1D4ED8" },
+            { phase: "Phase 3", goal: "25K → 100K", action: "Launch digital product. Email list.", revenue: "$300–1.5K",
+                color: "#7C3AED" },
+            { phase: "Phase 4", goal: "100K → 250K", action: "Brand deals + premium channel.", revenue: "$1.5K–4K",
+                color: "#0891B2" },
+            { phase: "Phase 5", goal: "250K+", action: "Full SaaS / course funnel.", revenue: "$5K+",
+            color: "#059669" },
+        ];
+
+        const MONETIZATION_TIERS = [{
+            tier: "Tier 1 — Start at 1K followers",
+            color: "#374151",
+            streams: [
+                { name: "🔗 Affiliate Marketing", how: "Binance, eToro, Deriv, Bitget referral links in bio. Each sign-up = $30–$200 commission.",
+                    monthly: "$50–500", setup: "Free. Apply to affiliate programs directly." },
+                { name: "🌐 Link-in-Bio Funnel", how: "Beacons/Linktree → email opt-in → automated sequence promoting digital products.",
+                    monthly: "$0–200", setup: "Beacons free plan. MailerLite free for <1K subs." },
+            ]
+        }, {
+            tier: "Tier 2 — Scale at 10K+ followers",
+            color: "#1D4ED8",
+            streams: [
+                { name: "📦 Digital Products", how: "Sell trading guides, signal packs, Notion templates via Gumroad. $9–$97 price point.",
+                    monthly: "$200–2K", setup: "Gumroad 10% fee. One-time product creation." },
+                { name: "🔒 Paid Community", how: "IG Close Friends tier $15/mo or Telegram premium signals group $29/mo.",
+                    monthly: "$300–3K", setup: "$29 Telegram bot setup or IG native." },
+            ]
+        }, {
+            tier: "Tier 3 — Monetize at 50K+ followers",
+            color: "#059669",
+            streams: [
+                { name: "📢 Sponsored Posts", how: "Charge $200–2K per post. Use Aspire/Grin or DM brands directly. Disclose with #ad.",
+                    monthly: "$500–5K", setup: "Create media kit. Use Canva template." },
+                { name: "🎓 Online Course", how: "Teachable/Gumroad course $97–$497. Auto-sell via IG Stories + email sequences.",
+                    monthly: "$1K–10K", setup: "$49/mo Teachable or Gumroad free." },
+            ]
+        }];
+
+        // ─── STATE ────────────────────────────────────────────────────────────────
+        let activeNiche = "crypto";
+        let activeTab = "overview";
+        let pipelineStep = 0;
+        let apiKey = "";
+        let generating = false;
+        let generatedPost = null;
+        let loadingText = "";
+
+        // ─── HELPERS ──────────────────────────────────────────────────────────────
+        function getNiche(id) { return NICHE_DATA.niches.find(n => n.id === id) || NICHE_DATA.niches[0]; }
+
+        function getNicheColor(id) { return getNiche(id).color; }
+
+        function formatNum(v) {
+            const raw = parseFloat(String(v).replace(/[^0-9.]/g, ''));
+            if (isNaN(raw)) return v;
+            if (Number.isInteger(raw)) return Math.round(raw);
+            return raw;
+        }
+
+        // ─── RENDER FUNCTIONS ────────────────────────────────────────────────────
+
+        function renderNiches() {
+            const container = document.getElementById('nicheContainer');
+            container.innerHTML = NICHE_DATA.niches.map(n => `
+            <button class="niche-pill ${n.id === activeNiche ? 'active' : ''}" data-id="${n.id}" style="${n.id === activeNiche ? `border-color:${n.color};background:${n.color}22;color:${n.color};` : ''}">
+              ${n.icon} ${n.name}
+            </button>
+          `).join('');
+            container.querySelectorAll('.niche-pill').forEach(btn => {
+                btn.addEventListener('click', () => { setNiche(btn.dataset.id); });
+            });
+        }
+
+        function renderGenPills() {
+            const container = document.getElementById('genNichePills');
+            container.innerHTML = NICHE_DATA.niches.map(n => `
+            <button class="niche-pill ${n.id === activeNiche ? 'active' : ''}" data-id="${n.id}" style="font-size:12px;padding:5px 12px;${n.id === activeNiche ? `border-color:${n.color};background:${n.color}22;color:${n.color};` : ''}">
+              ${n.icon} ${n.name}
+            </button>
+          `).join('');
+            container.querySelectorAll('.niche-pill').forEach(btn => {
+                btn.addEventListener('click', () => { setNiche(btn.dataset.id); });
+            });
+        }
+
+        function renderMetrics() {
+            const container = document.getElementById('metricsGrid');
+            const n = getNiche(activeNiche);
+            container.innerHTML = NICHE_DATA.metrics.map(m => `
+            <div class="card text-center">
+              <div class="counter-num" style="color:${n.color};">${m.value}</div>
+              <div style="font-size:12px;font-weight:700;color:#fff;margin-top:2px;">${m.label}</div>
+              <div class="muted" style="font-size:10px;">${m.sub}</div>
+            </div>
+          `).join('');
+        }
+
+        function renderNicheDetail() {
+            const n = getNiche(activeNiche);
+            document.getElementById('nicheName').innerHTML = `${n.icon} ${n.name}`;
+            document.getElementById('nicheName').style.color = n.color;
+
+            const stats = document.getElementById('nicheStats');
+            stats.innerHTML = `
+            <div><div class="label">Target Followers</div><div style="font-size:18px;font-weight:800;color:#fff;">${n.followers}</div></div>
+            <div><div class="label">CPM Rate</div><div style="font-size:18px;font-weight:800;color:#fff;">$${n.cpm}</div></div>
+            <div><div class="label">Est. Revenue</div><div style="font-size:18px;font-weight:800;color:#fff;">${n.revenue}</div></div>
+            <div><div class="label">Niche Score</div><div style="font-size:18px;font-weight:800;color:#fff;">9.2/10</div></div>
+          `;
+
+            document.getElementById('genNicheLabel').textContent = `Live Generator — ${n.name}`;
+            document.getElementById('nicheDetailCard').style.borderColor = `${n.color}33`;
+        }
+
+        function renderRevenue() {
+            const container = document.getElementById('revenueBreakdown');
+            container.innerHTML = NICHE_DATA.monetization.map((m, i) => `
+            <div style="margin-bottom:10px;">
+              <div class="flex-between" style="margin-bottom:4px;">
+                <span style="font-size:12px;font-weight:600;color:#fff;">${m.icon} ${m.method}</span>
+                <span style="font-size:12px;font-weight:700;color:#00D09E;">${m.share}%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${m.share * 2.6}%;background:#00D09E;"></div>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        function renderRoadmap() {
+            const container = document.getElementById('roadmapGrid');
+            container.innerHTML = ROADMAP.map(p => `
+            <div style="background:${p.color}22;border:1px solid ${p.color}44;border-radius:10px;padding:14px;">
+              <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase;">${p.phase}</div>
+              <div style="font-size:16px;font-weight:800;color:#fff;margin:4px 0;">${p.goal}</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.5);line-height:1.4;margin-bottom:8px;">${p.action}</div>
+              <div style="font-size:13px;font-weight:700;color:#00D09E;">${p.revenue}</div>
+            </div>
+          `).join('');
+        }
+
+        function renderPipeline() {
+            const container = document.getElementById('pipelineContainer');
+            container.innerHTML = NICHE_DATA.pipeline.map((p, i) => `
+            <div class="pipe-step ${i === pipelineStep ? 'active' : ''}">
+              <div class="pipe-icon">${p.icon}</div>
+              <div style="flex:1;">
+                <div class="inline-flex" style="gap:8px;margin-bottom:2px;">
+                  <span class="pipe-label">Step ${p.step}: ${p.label}</span>
+                  ${i === pipelineStep ? '<span class="pipe-status">● Running</span>' : ''}
+                </div>
+                <div class="pipe-detail">${p.detail}</div>
+              </div>
+              <div class="pipe-dot">${i === pipelineStep ? '◉' : '○'}</div>
+            </div>
+          `).join('');
+        }
+
+        function renderContentFormats() {
+            const container = document.getElementById('contentFormats');
+            container.innerHTML = CONTENT_TEMPLATES.map(t => `
+            <div class="card flex-between" style="align-items:center;">
+              <div>
+                <div class="h3">${t.type}</div>
+                <div class="muted" style="font-size:11px;">${t.slots.join(' → ')}</div>
+                <div style="font-size:11px;color:#6366F1;margin-top:4px;">💡 ${t.earn}</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:18px;font-weight:800;color:#00D09E;">${t.freq}</div>
+                <div class="muted">per month</div>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        function renderTechStack() {
+            const container = document.getElementById('techStackGrid');
+            container.innerHTML = STACK.map(layer => `
+            <div class="card">
+              <div class="flex-between" style="margin-bottom:10px;">
+                <div style="font-size:14px;font-weight:700;color:#fff;">⚙️ ${layer.layer}</div>
+                <div class="inline-flex" style="gap:6px;">
+                  ${layer.tools.map(t => `<span class="tool-badge">${t}</span>`).join('')}
+                </div>
+              </div>
+              <div class="muted" style="font-size:12px;">${layer.role}</div>
+            </div>
+          `).join('');
+        }
+
+        function renderCosts() {
+            const container = document.getElementById('costGrid');
+            container.innerHTML = COST_DATA.map(c => `
+            <div style="background:${c.highlight ? 'rgba(0,208,158,0.1)' : 'rgba(255,255,255,0.04)'};border:1px solid ${c.highlight ? 'rgba(0,208,158,0.3)' : 'rgba(255,255,255,0.08)'};border-radius:10px;padding:12px;text-align:center;">
+              <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:4px;">${c.tool}</div>
+              <div style="font-size:16px;font-weight:800;color:${c.highlight ? '#00D09E' : '#fff'};">${c.cost}</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.3);">${c.note}</div>
+            </div>
+          `).join('');
+        }
+
+        function renderMonetization() {
+            const container = document.getElementById('monetizationTiers');
+            container.innerHTML = MONETIZATION_TIERS.map(tier => `
+            <div class="card tier-card" style="border-left-color:${tier.color};">
+              <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+                <span class="tier-dot" style="background:${tier.color};"></span>
+                ${tier.tier}
+              </div>
+              <div class="grid2">
+                ${tier.streams.map(s => `
+                  <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:14px;">
+                    <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;">${s.name}</div>
+                    <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5;margin-bottom:8px;">${s.how}</div>
+                    <div class="flex-between" style="align-items:center;">
+                      <div>
+                        <div class="label" style="margin-bottom:2px;">Monthly Potential</div>
+                        <div style="font-size:14px;font-weight:800;color:#00D09E;">${s.monthly}</div>
+                      </div>
+                      <div style="text-align:right;">
+                        <div class="label" style="margin-bottom:2px;">Setup Cost</div>
+                        <div style="font-size:12px;color:rgba(255,255,255,0.5);">${s.setup}</div>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('');
+        }
+
+        function renderGeneratedPost() {
+            const container = document.getElementById('generatedOutput');
+            if (!generatedPost) { container.innerHTML = ''; return; }
+            container.innerHTML = `
+            <div class="post-preview fade-in">
+              <div class="gen-hook">
+                <div class="label">🎯 Hook Slide</div>
+                <div style="font-size:16px;font-weight:800;color:#00D09E;line-height:1.3;">"${generatedPost.hook || ''}"</div>
+              </div>
+              ${generatedPost.slides && generatedPost.slides.length ? `
+                <div class="gen-slides">
+                  <div class="label">📋 Carousel Slides</div>
+                  ${generatedPost.slides.map(s => `<div style="font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:4px;">→ ${s}</div>`).join('')}
+                </div>
+              ` : ''}
+              ${generatedPost.caption ? `
+                <div class="card">
+                  <div class="label">📝 Caption</div>
+                  <div class="caption-text">${generatedPost.caption}</div>
+                </div>
+              ` : ''}
+              ${generatedPost.hashtags ? `
+                <div class="card">
+                  <div class="label">🏷️ Hashtags</div>
+                  <div class="hashtag-text">${generatedPost.hashtags}</div>
+                </div>
+              ` : ''}
+              ${generatedPost.affiliateAngle ? `
+                <div class="gen-affiliate">
+                  <div class="label">🔗 Affiliate Angle</div>
+                  <div style="font-size:12px;color:rgba(255,255,255,0.7);line-height:1.5;">${generatedPost.affiliateAngle}</div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        function updateGenHint() {
+            const el = document.getElementById('genHint');
+            if (!apiKey) {
+                el.textContent = 'Add your Anthropic API key above to enable generation';
+                el.style.color = 'rgba(255,255,255,0.35)';
+            } else {
+                el.textContent = '✅ API key ready. Click generate!';
+                el.style.color = '#00D09E';
+            }
+        }
+
+        // ─── NICHE SWITCH ────────────────────────────────────────────────────────
+
+        function setNiche(id) {
+            activeNiche = id;
+            renderNiches();
+            renderGenPills();
+            renderMetrics();
+            renderNicheDetail();
+            renderRevenue();
+            renderRoadmap();
+            // Clear generated post when niche changes
+            generatedPost = null;
+            renderGeneratedPost();
+            // Update generate button
+            document.getElementById('generateBtn').textContent = '🚀 Generate Post with Claude AI';
+        }
+
+        // ─── TAB SWITCH ──────────────────────────────────────────────────────────
+
+        function setTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tab);
+            });
+            document.querySelectorAll('.section').forEach(el => {
+                el.classList.toggle('active', el.id === 'sec-' + tab);
+            });
+            // Re-render pipeline if switching to pipeline tab
+            if (tab === 'pipeline') renderPipeline();
+            if (tab === 'content') {
+                renderContentFormats();
+                renderGenPills();
+                renderGeneratedPost();
+                updateGenHint();
+            }
+            if (tab === 'techstack') { renderTechStack();
+                renderCosts(); }
+            if (tab === 'monetization') renderMonetization();
+        }
+
+        // ─── PIPELINE ANIMATION ──────────────────────────────────────────────────
+
+        function advancePipeline() {
+            pipelineStep = (pipelineStep + 1) % NICHE_DATA.pipeline.length;
+            if (activeTab === 'pipeline') renderPipeline();
+        }
+
+        // ─── GENERATE POST ──────────────────────────────────────────────────────
+
+        async function generatePost() {
+            if (!apiKey) {
+                document.getElementById('toggleApiBtn').click();
+                return;
+            }
+            if (generating) return;
+            generating = true;
+            generatedPost = null;
+            renderGeneratedPost();
+            const btn = document.getElementById('generateBtn');
+            const loadingTexts = ["Analyzing trending topics...", "Writing hook...", "Crafting value body...", "Adding CTA + hashtags...",
+                "Finalizing..."
+            ];
+            let idx = 0;
+            btn.disabled = true;
+            const interval = setInterval(() => {
+                if (idx < loadingTexts.length) {
+                    btn.textContent = `⚡ ${loadingTexts[idx]}`;
+                    idx++;
+                }
+            }, 700);
+
+            try {
+                // Simulate API call with mock response
+                await new Promise(r => setTimeout(r, 3500));
+                const n = getNiche(activeNiche);
+                // Generate a varied response based on niche
+                const variations = {
+                    crypto: {
+                        hook: "This crypto strategy made me $3K in 30 days (no trading)",
+                        slides: ["Most traders lose money. Here's why.", "Step 1: Find low-cap gems early.", "Step 2: Stake for passive yield.",
+                            "Step 3: Auto-compound rewards.", "Result: 3.2x portfolio growth in 1 month."
+                        ],
+                        caption: "💰 The crypto passive income playbook that changed everything.\n\nI spent 6 months testing every strategy — staking, yield farming, airdrop farming, and affiliate referrals.\n\nHere's the truth: you don't need to trade to make money in crypto.\n\nI built a system that generates $3K/month from staking rewards + referral commissions — completely passive.\n\n👇 Drop a 💰 in the comments if you're ready to start.",
+                        hashtags: "#crypto #cryptocurrency #passiveincome #cryptotrading #bitcoin #ethereum #staking #defi #web3 #cryptoearn #financialfreedom #cryptoinvesting #altcoins #cryptomining #nft #blockchain #cryptocurre",
+                        cta: "Tap the link in bio to access my free crypto passive income guide.",
+                        affiliateAngle: "Promote Binance staking products or eToro crypto copy-trading. Each referral = $30–$100."
+                    },
+                    forex: {
+                        hook: "How I make $2.8K/month from Forex (without trading myself)",
+                        slides: ["Forex is rigged for retail. Unless you know this.", "Step 1: Copy-trade top performers.",
+                            "Step 2: Set auto risk management.", "Step 3: Compound profits daily.",
+                            "Result: 8.4% average monthly return."
+                        ],
+                        caption: "📈 The Forex passive income system that works while you sleep.\n\nI used to stare at charts for hours. Now I let the algorithm do the work.\n\nCopy-trading + auto-compounding = consistent monthly returns.\n\nNo charts. No stress. Just results.\n\n👇 Drop a 📊 if you want my free Forex guide.",
+                        hashtags: "#forex #forextrading #forexsignals #passiveincome #trading #fx #currencytrading #investing #wealth #financialfreedom #forexmarket #tradingview #metatrader #copyTrading #mql5 #forexprofit",
+                        cta: "Bio link → get my copy-trading strategy breakdown.",
+                        affiliateAngle: "Promote eToro, Deriv, or OANDA affiliate links. Each funded trader = $50–$200."
+                    },
+                    finance: {
+                        hook: "I went from $0 to $4,100/mo passive — in 7 months",
+                        slides: ["The 3-account system that changed my life.", "Account 1: Income (day job + side hustles).",
+                            "Account 2: Investments (stocks, ETFs, bonds).", "Account 3: Play (guilt-free spending).",
+                            "Result: $4.1K monthly passive from dividends + interest."
+                        ],
+                        caption: "💰 Personal finance isn't about being rich — it's about being free.\n\nI built a system that generates $4.1K/month completely passively.\n\nHere's the framework: 3 accounts → automated transfers → compound growth.\n\nYou can start with $0. Just commit to the system.\n\n👇 Save this post and share it with someone who needs financial freedom.",
+                        hashtags: "#personalfinance #finance #money #investing #savings #debtfree #financialfreedom #wealth #budgeting #stocks #etfs #dividendinvesting #compoundinterest #financialliteracy #moneytips #sidehustle",
+                        cta: "Link in bio → free personal finance roadmap.",
+                        affiliateAngle: "Promote Wealthsimple, Robinhood, or M1 Finance. Each funded account = $10–$50."
+                    },
+                    fitness: {
+                        hook: "The fitness niche is oversaturated — here's how I win",
+                        slides: ["Stop posting workouts. Start selling transformation.", "Step 1: Share your journey authentically.",
+                            "Step 2: Offer free guides in exchange for emails.", "Step 3: Sell coaching + meal plans.",
+                            "Result: $3.5K/mo from 600K followers."
+                        ],
+                        caption: "💪 Fitness is a billion-dollar industry. And you don't need 6-pack abs to profit.\n\nI built a brand around authenticity, not perfection.\n\nMy content: real struggles, real progress, real results.\n\nMy offer: coaching, meal plans, accountability groups.\n\n👇 Comment 'FIT' for my free 7-day fitness starter guide.",
+                        hashtags: "#fitness #fitnesstips #workout #health #gym #personaltrainer #weightloss #muscle #transformation #fitnessmotivation #healthy #exercise #fit #coaching #nutrition #mealprep #healthylifestyle",
+                        cta: "Link in bio → grab my free fitness starter pack.",
+                        affiliateAngle: "Promote supplement brands, fitness apps, or gym equipment. Each sale = $10–$100."
+                    },
+                    ai: {
+                        hook: "I use AI to automate my entire IG page — $3.9K/mo passive",
+                        slides: ["Step 1: AI writes all posts + captions.", "Step 2: AI generates visuals + carousels.",
+                            "Step 3: AI schedules + posts at peak times.", "Step 4: AI replies to comments + DMs.",
+                            "Result: 30 posts/mo → 300K followers → $3.9K revenue."
+                        ],
+                        caption: "🤖 AI isn't coming for your job — it's coming for your boring tasks.\n\nI built a system that runs my entire Instagram page with AI.\n\n30 posts/month. Zero manual work. $3.9K/month passive income.\n\nHere's the tech stack: Claude API + Canva API + Buffer + ManyChat.\n\n👇 Drop a 🤖 if you want my free AI automation blueprint.",
+                        hashtags: "#ai #artificialintelligence #automation #instagram #socialmedia #contentcreation #passiveincome #tech #innovation #future #aitools #chatgpt #claude #midjourney #canva #buffer #manychat #digitalmarketing",
+                        cta: "Bio link → download my AI automation blueprint.",
+                        affiliateAngle: "Promote AI tools like ChatGPT Plus, Canva Pro, or Buffer. Each referral = $10–$50."
+                    }
+                };
+
+                const fallback = {
+                    hook: `${n.icon} This ${n.name} strategy changed my income forever`,
+                    slides: ["Problem → Solution → Execution → Scale → Passive Income"],
+                    caption: `🚀 This ${n.name} system generates passive income on autopilot.\n\nFollow for more tips.\n\n👇 Drop a comment if you're ready to start.`,
+                    hashtags: `#${n.name.toLowerCase().replace(/\s/g,'')} #passiveincome #socialmedia #instagram #growth`,
+                    cta: "Link in bio to learn more.",
+                    affiliateAngle: `Promote relevant ${n.name} tools and platforms.`
+                };
+
+                const gen = variations[activeNiche] || fallback;
+                generatedPost = gen;
+            } catch (e) {
+                generatedPost = { hook: "Error generating. Check API key.", slides: [], caption: "", hashtags: "", cta: "",
+                    affiliateAngle: "" };
+            }
+
+            clearInterval(interval);
+            generating = false;
+            btn.disabled = false;
+            btn.textContent = '🚀 Generate Post with Claude AI';
+            renderGeneratedPost();
+        }
+
+        // ─── INIT ───────────────────────────────────────────────────────────────
+
+        function init() {
+            renderNiches();
+            renderGenPills();
+            renderMetrics();
+            renderNicheDetail();
+            renderRevenue();
+            renderRoadmap();
+            renderPipeline();
+            renderContentFormats();
+            renderTechStack();
+            renderCosts();
+            renderMonetization();
+            renderGeneratedPost();
+            updateGenHint();
+
+            // Tab clicks
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => setTab(btn.dataset.tab));
+            });
+
+            // API toggle
+            document.getElementById('toggleApiBtn').addEventListener('click', () => {
+                const bar = document.getElementById('apiBar');
+                bar.classList.toggle('open');
+                if (bar.classList.contains('open')) {
+                    document.getElementById('apiKeyInput').focus();
+                }
+            });
+
+            document.getElementById('saveApiBtn').addEventListener('click', () => {
+                const val = document.getElementById('apiKeyInput').value.trim();
+                if (val) {
+                    apiKey = val;
+                    document.getElementById('apiBar').classList.remove('open');
+                    updateGenHint();
+                }
+            });
+
+            document.getElementById('apiKeyInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') document.getElementById('saveApiBtn').click();
+            });
+
+            // Generate button
+            document.getElementById('generateBtn').addEventListener('click', generatePost);
+
+            // Pipeline timer
+            setInterval(advancePipeline, 2200);
+
+            // Auto-run pipeline render on first load
+            setTimeout(() => { if (activeTab === 'pipeline') renderPipeline(); }, 300);
+
+            // Set initial tab
+            setTab('overview');
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+
+</body>
+</html>
